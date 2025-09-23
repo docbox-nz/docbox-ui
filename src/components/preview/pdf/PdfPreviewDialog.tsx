@@ -5,6 +5,7 @@ import type { DialogTitleProps } from "@mui/material/DialogTitle";
 import PdfViewerProvider from "./PdfViewerProvider";
 import PdfPreviewDialogHeader from "./PdfPreviewDialogHeader";
 import PdfPreviewDialogContent from "./PdfPreviewDialogContent";
+import { DocumentInitParameters } from "pdfjs-dist/types/src/display/api";
 
 type Props = {
   /** Whether the dialog is open */
@@ -23,6 +24,8 @@ type Props = {
   /** Whether the file was generated from another file */
   generated?: boolean;
 
+  documentInitParams?: Partial<DocumentInitParameters>;
+
   titleProps?: DialogTitleProps;
   contentProps?: DialogContentProps;
 };
@@ -37,13 +40,14 @@ export default function PdfPreviewDialog({
   generated,
   titleProps,
   contentProps,
+  documentInitParams,
 }: Props) {
   return (
     <Dialog open={open} onClose={onClose} fullWidth fullScreen maxWidth="xl">
       {open && (
         <PdfViewerProvider
           src={previewURL}
-          documentInitParams={{ withCredentials: true }}
+          documentInitParams={documentInitParams}
           onClose={onClose}
         >
           {(error, ready, progress) => (
